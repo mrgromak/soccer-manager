@@ -1,0 +1,478 @@
+/* Page */
+
+/* Stop Chrome's "swipe sideways to go Back" gesture on this page,
+   so a sideways swipe can't accidentally leave the game (decided 2026-11-16). */
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #1b1f24;
+  color: white;
+  margin: 0;
+  padding: 12px 16px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Two halves: squad on the left, pitch on the right */
+#layout {
+  display: flex;
+  gap: 16px;
+  height: calc(100vh - 70px);
+}
+
+#squad,
+#board {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Left half: squad list ---------- */
+#squad {
+  overflow-y: auto; /* scroll if the list is long */
+  background: #242a31;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.hint {
+  margin: 4px 0 8px;
+  color: #b0bec5;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.stat {
+  color: #90caf9;
+}
+
+th {
+  position: sticky; /* header stays visible when you scroll */
+  top: -8px;
+  background: #242a31;
+  color: #b0bec5;
+  font-weight: normal;
+  padding: 6px 4px;
+  border-bottom: 1px solid #455a64;
+}
+
+td {
+  padding: 6px 4px;
+  text-align: center;
+  border-bottom: 1px solid #2f3842;
+}
+
+.left {
+  text-align: left;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: #2f3842;
+}
+
+/* The player you picked */
+tbody tr.selected {
+  background: #4caf50;
+  color: white;
+}
+
+/* Players already on the pitch are faded */
+tbody tr.on-pitch {
+  opacity: 0.45;
+}
+
+tbody tr.on-pitch.selected {
+  opacity: 1;
+}
+
+/* ---------- Right half: formation buttons and pitch ---------- */
+#board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#formation-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#formation-buttons button {
+  font-size: 16px;
+  padding: 6px 14px;
+  border: 2px solid #4caf50;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+#formation-buttons button.selected {
+  background: #4caf50;
+  font-weight: bold;
+}
+
+/* ---------- Compare two players ---------- */
+#squad-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#compare-button,
+#compare-back {
+  font-size: 14px;
+  padding: 4px 12px;
+  border: 2px solid #64b5f6;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#compare-button:hover,
+#compare-back:hover,
+#compare-button.on {
+  background: #64b5f6;
+  color: #1b1f24;
+}
+
+tbody tr.compare-pick {
+  background: #1e4d7a;
+}
+
+#compare-view table td {
+  padding: 5px 6px;
+}
+
+#compare-view .player-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+}
+
+#compare-view .section td {
+  text-align: left;
+  color: #90caf9;
+  font-weight: bold;
+  padding-top: 14px;
+  border-bottom: 1px solid #455a64;
+}
+
+#compare-view .label {
+  color: #b0bec5;
+  width: 30%;
+}
+
+#compare-view .category td {
+  padding-top: 10px;
+}
+
+#compare-view .category .label {
+  color: white;
+  font-weight: bold;
+}
+
+#compare-view .detail td {
+  font-size: 12px;
+  padding: 3px 6px;
+}
+
+#compare-view .detail .label {
+  padding-left: 22px;
+}
+
+#compare-view .better {
+  color: #81c784;
+  font-weight: bold;
+}
+
+#compare-view .natural {
+  text-decoration: underline;
+}
+
+/* A stat bar: a filled strip under the number */
+.bar {
+  height: 5px;
+  margin-top: 3px;
+  background: #2f3842;
+  border-radius: 3px;
+}
+
+.bar div {
+  height: 100%;
+  background: #64b5f6;
+  border-radius: 3px;
+}
+
+.hidden-table,
+#compare-view.hidden {
+  display: none;
+}
+
+/* The counter and the Clear Board button, side by side */
+#board-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0;
+}
+
+#clear-board {
+  font-size: 14px;
+  padding: 4px 12px;
+  border: 2px solid #e57373;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+#clear-board:hover {
+  background: #e57373;
+}
+
+/* Column headings you can click to sort */
+th[data-sort] {
+  cursor: pointer;
+  user-select: none;
+}
+
+th[data-sort]:hover {
+  color: white;
+}
+
+th.sorted {
+  color: white;
+  font-weight: bold;
+}
+
+#counter {
+  margin: 0;
+  font-size: 16px;
+  color: #b0bec5;
+}
+
+#counter.done {
+  color: #81c784;
+  font-weight: bold;
+}
+
+/* The pitch: taller than it is wide, like looking down from above */
+#pitch {
+  position: relative;
+  height: calc(100vh - 170px);
+  max-width: 100%;
+  aspect-ratio: 2 / 3;
+  background: repeating-linear-gradient(#2e7d32 0 10%, #388e3c 10% 20%);
+  border: 3px solid white;
+  border-radius: 4px;
+}
+
+/* Pitch markings */
+.halfway {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+
+.box {
+  position: absolute;
+  left: 22%;
+  width: 56%;
+  height: 14%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.top-box { top: -2px; border-top: none; }
+.bottom-box { bottom: -2px; border-bottom: none; }
+
+/* One spot for each position: label, circle, name */
+.spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+}
+
+.spot-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-shadow: 0 1px 2px black;
+}
+
+.position {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1e88e5;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.position.goalkeeper {
+  background: #00897b; /* goalkeeper kit color */
+}
+
+/* Out of position: green = boost, orange = small loss, red = big loss */
+.position.boost {
+  background: #00a152;
+  outline-color: #b9f6ca;
+}
+
+.position.small-loss {
+  background: #ef6c00;
+}
+
+.position.big-loss {
+  background: #c62828;
+}
+
+.position.empty {
+  background: rgba(255, 255, 255, 0.85);
+  color: #546e7a;
+  font-size: 22px;
+}
+
+/* When you've picked a player, the circles glow to show you can click them */
+.position.waiting {
+  outline: 3px solid #ffeb3b;
+}
+
+/* The player on the pitch that you picked to move */
+.position.picked {
+  outline: 3px solid #4caf50;
+  transform: scale(1.15);
+}
+
+/* A player on the pitch: his avatar fills the circle, and the circle's
+   color shows as a ring (green boost, orange small loss, red big loss). */
+.position.has-player {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+}
+
+/* His rating at this spot, just to the right of his picture */
+.rating-badge {
+  position: absolute;
+  left: 100%;
+  top: 2px;
+  margin-left: 3px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 1px 3px black;
+}
+
+.compare-avatar .avatar {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 4px;
+}
+
+.name-tag {
+  font-size: 12px;
+  min-height: 15px;
+  text-shadow: 0 1px 2px black;
+  white-space: nowrap;
+}
+
+/* ---------- The "replace him?" question box ---------- */
+#confirm {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#confirm.hidden {
+  display: none;
+}
+
+.confirm-box {
+  background: #263238;
+  border: 2px solid #4caf50;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 380px;
+  text-align: center;
+}
+
+.confirm-box p {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.confirm-box button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+#confirm-yes {
+  background: #4caf50;
+  color: white;
+}
+
+#confirm-no {
+  background: #455a64;
+  color: white;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactics Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Tactics Board</h1>
+
+  <div id="layout">
+    <!-- LEFT HALF: the squad list. main.js fills in the rows. -->
+    <section id="squad">
+      <div id="squad-tools">
+        <p class="hint" id="squad-hint">Click a player, then click a circle on the pitch. Click a column heading to sort.</p>
+        <button id="compare-button">Compare two players</button>
+      </div>
+
+      <!-- The compare view: two players side by side. Hidden until two are picked. -->
+      <div id="compare-view" class="hidden"></div>
+
+      <table id="squad-table">
+        <thead>
+          <tr>
+            <th class="left" data-sort="name">Name</th>
+            <th data-sort="pos">Pos</th>
+            <th data-sort="other">Other pos.</th>
+            <th data-sort="ovr">OVR</th>
+            <th data-sort="pot">POT</th>
+            <th data-sort="age">Age</th>
+            <th data-sort="foot">Foot</th>
+            <th data-sort="nat" title="Nationality">Nat</th>
+            <th class="stat" data-sort="pac" title="Pace">PAC</th>
+            <th class="stat" data-sort="sho" title="Shooting">SHO</th>
+            <th class="stat" data-sort="pas" title="Passing">PAS</th>
+            <th class="stat" data-sort="dri" title="Dribbling">DRI</th>
+            <th class="stat" data-sort="def" title="Defending">DEF</th>
+            <th class="stat" data-sort="phy" title="Physical">PHY</th>
+            <th class="stat" data-sort="gk" title="Goalkeeping">GK</th>
+          </tr>
+        </thead>
+        <tbody id="squad-rows"></tbody>
+      </table>
+    </section>
+
+    <!-- RIGHT HALF: formation buttons and the pitch. -->
+    <section id="board">
+      <div id="formation-buttons"></div>
+      <div id="board-tools">
+        <div id="counter"></div>
+        <button id="clear-board">Clear Board</button>
+      </div>
+
+      <!-- The pitch. Our team attacks toward the top. -->
+      <div id="pitch">
+        <div class="line halfway"></div>
+        <div class="center-circle"></div>
+        <div class="box top-box"></div>
+        <div class="box bottom-box"></div>
+        <!-- Position circles get added here by main.js -->
+      </div>
+    </section>
+  </div>
+
+  <!-- The "replace this player?" question. Hidden until needed. -->
+  <div id="confirm" class="hidden">
+    <div class="confirm-box">
+      <p id="confirm-text"></p>
+      <button id="confirm-yes"></button>
+      <button id="confirm-no"></button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
