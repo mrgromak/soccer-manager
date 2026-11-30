@@ -707,8 +707,18 @@ function avatarSVG(player) {
   const facialHair = player.age < 20
     ? roll("facial hair", 3) === 0 ? 1 : 0   // kids: none or stubble
     : roll("facial hair", 5);                // 0 none, 1 stubble, 2 mustache, 3 goatee, 4 full beard
-  const expression = roll("expression", 5); // 0 smile, 1 big grin, 2 neutral, 3 serious, 4 smirk
+  const expression = roll("expression", 3); // 0 smile, 1 big grin, 2 neutral (only happy or neutral: Arin, 2026-11-30)
   const kit = player.pos === "GK" ? "#00897b" : "#1565c0";
+  // Face shape and nose add more variety (Arin, 2026-11-30)
+  const faceWidth = [7.3, 8, 8.7][roll("face width", 3)];
+  const noseStyle = roll("nose", 3);
+  const NOSES = [
+    `<path d="M20 17.5 L19 20.2 L20.8 20.2" stroke="#00000044" stroke-width="0.7" fill="none" stroke-linecap="round"/>`,
+    `<path d="M18.6 20 Q20 21 21.4 20" stroke="#00000055" stroke-width="0.7" fill="none" stroke-linecap="round"/>`,
+    `<ellipse cx="20" cy="19.8" rx="1.6" ry="0.9" fill="#00000026"/>`,
+  ];
+  // No two players share skin AND hair style, so everyone is easy to tell apart.
+  player.look = `${skin}|${hairStyle}`;
 
   const HAIR = [
     // 0 short crop
@@ -753,22 +763,29 @@ function avatarSVG(player) {
     ${hairStyle === 5 ? `<circle cx="20" cy="14" r="11.5" fill="${hair}"/>` : ""}
     <path d="M5 40 Q20 27 35 40Z" fill="${kit}"/>
     <rect x="17" y="24" width="6" height="6" fill="${skin}"/>
-    <ellipse cx="20" cy="17" rx="8" ry="9.5" fill="${skin}"/>
+    <ellipse cx="20" cy="17" rx="${faceWidth}" ry="9.5" fill="${skin}"/>
     ${HAIR[hairStyle]}
     ${FACIAL_HAIR[facialHair]}
     ${brows}
     <circle cx="16.5" cy="17" r="1" fill="#222"/>
     <circle cx="23.5" cy="17" r="1" fill="#222"/>
+    ${NOSES[noseStyle]}
     ${MOUTHS[expression]}
   </svg>`;
 }
 
 // No two players share a face: if a face is already taken, roll the dice again.
+// "Different" means a different skin, hair color or hair style, not just a
+// different mouth or beard, so every player is easy to tell apart (Arin, 2026-11-30).
 const takenFaces = new Set();
 for (const player of SQUAD) {
   player.faceSeed = 0;
-  while (takenFaces.has(avatarSVG(player))) player.faceSeed++;
-  takenFaces.add(avatarSVG(player));
+  avatarSVG(player);
+  while (takenFaces.has(player.look)) {
+    player.faceSeed++;
+    avatarSVG(player);
+  }
+  takenFaces.add(player.look);
 }
 
 // ---------------------------------------------------------------
