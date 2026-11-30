@@ -436,6 +436,12 @@ function clickCircle(slot) {
     return;
   }
 
+  // Both players are on the pitch: they just swap places, nothing to ask (Arin, 2026-11-30).
+  if (lineup.includes(selectedPlayer)) {
+    putInCircle(selectedPlayer, slot);
+    return;
+  }
+
   // Someone is already there: ask first.
   const newName = SQUAD[selectedPlayer].name;
   const oldName = SQUAD[playerThere].name;
@@ -447,8 +453,8 @@ function clickCircle(slot) {
   );
 }
 
-// Put a player in a circle. If he was in another circle, that one empties.
-// Whoever was in this circle goes back to the squad list.
+// Put a player in a circle. Two players on the pitch swap circles.
+// A bench player swaps with the starter he replaces. A reserve sends the starter to the reserves.
 function putInCircle(id, slot) {
   const oldSlot = lineup.indexOf(id);
   const replaced = lineup[slot]; // whoever was in this circle (or null)
@@ -456,7 +462,8 @@ function putInCircle(id, slot) {
   if (bench.includes(id) && replaced !== null && replaced !== id) {
     bench[bench.indexOf(id)] = replaced;
   }
-  if (oldSlot !== -1) lineup[oldSlot] = null;
+  // He came from another circle: whoever was here takes that circle, so no circle is left empty.
+  if (oldSlot !== -1) lineup[oldSlot] = replaced === id ? null : replaced;
   lineup[slot] = id;
   bench = bench.filter((x) => x !== id); // a starter can't also be on the bench
   selectedPlayer = null;
