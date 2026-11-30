@@ -350,7 +350,10 @@ let sortColumn = null;      // which column the list is sorted by (null = normal
 let sortHighFirst = true;   // true = highest first (or A to Z for words)
 let compareMode = false;    // true = clicking players picks them to compare
 let comparePicks = [];      // the (up to 2) players picked to compare
-let compareWarning = "";    // shown if you try to compare a keeper with an outfielder
+let compareWarning = "";
+let bench = [];             // the 9 subs (Arin, 2026-11-30)
+let benchFinal = false;     // true after pressing Submit
+const BENCH_SIZE = 9;    // shown if you try to compare a keeper with an outfielder
 
 const pitch = document.getElementById("pitch");
 const buttonRow = document.getElementById("formation-buttons");
@@ -392,8 +395,21 @@ function clickPlayer(id) {
     if (comparePicks.length === 2) document.getElementById("squad").scrollTop = 0; // start at the top
     return;
   }
+  // Picking the bench: clicking a player (not on the pitch) puts him on or off the bench.
+  if (pickingBench() && !lineup.includes(id)) {
+    if (bench.includes(id)) bench = bench.filter((x) => x !== id);
+    else if (bench.length < BENCH_SIZE) bench.push(id);
+    selectedPlayer = null;
+    drawEverything();
+    return;
+  }
   selectedPlayer = selectedPlayer === id ? null : id;
   drawEverything();
+}
+
+// We ask for the bench once the starting 11 is full, until Submit is pressed.
+function pickingBench() {
+  return lineup.every((id) => id !== null) && !benchFinal && !compareMode;
 }
 
 // Click a circle on the pitch.
@@ -435,8 +451,14 @@ function clickCircle(slot) {
 // Whoever was in this circle goes back to the squad list.
 function putInCircle(id, slot) {
   const oldSlot = lineup.indexOf(id);
+  const replaced = lineup[slot]; // whoever was in this circle (or null)
+  // A bench player swapped in: the starter he replaces takes his bench place (Arin, 2026-11-30)
+  if (bench.includes(id) && replaced !== null && replaced !== id) {
+    bench[bench.indexOf(id)] = replaced;
+  }
   if (oldSlot !== -1) lineup[oldSlot] = null;
   lineup[slot] = id;
+  bench = bench.filter((x) => x !== id); // a starter can't also be on the bench
   selectedPlayer = null;
   drawEverything();
 }
@@ -452,6 +474,8 @@ document.getElementById("clear-board").addEventListener("click", () => {
     "No, keep my lineup",
     () => {
       lineup = new Array(11).fill(null);
+      bench = [];
+      benchFinal = false;
       selectedPlayer = null;
       drawEverything();
     }
@@ -467,6 +491,14 @@ const compareButton = document.getElementById("compare-button");
 const compareView = document.getElementById("compare-view");
 const squadTable = document.getElementById("squad-table");
 const squadHint = document.getElementById("squad-hint");
+const playerCards = document.getElementById("player-cards");
+const viewButton = document.getElementById("view-button");
+let tableView = false; // false = player cards, true = the old table with all stats
+
+viewButton.addEventListener("click", () => {
+  tableView = !tableView;
+  drawEverything();
+});
 
 compareButton.addEventListener("click", () => {
   compareMode = !compareMode; // the button turns compare mode on and off
@@ -481,12 +513,15 @@ const STAT_LABELS = { pac: "Pace", sho: "Shooting", pas: "Passing", dri: "Dribbl
 function drawCompare() {
   const showing = compareMode && comparePicks.length === 2;
   compareView.classList.toggle("hidden", !showing);
-  squadTable.classList.toggle("hidden-table", showing);
+  squadTable.classList.toggle("hidden-table", showing || !tableView);
+  playerCards.classList.toggle("hidden", showing || tableView);
+  viewButton.textContent = tableView ? "Card view" : "Table view";
+  viewButton.style.display = showing ? "none" : "";
   compareButton.classList.toggle("on", compareMode);
   compareButton.style.display = showing ? "none" : "";
 
   if (!compareMode) {
-    squadHint.textContent = "Click a player, then click a circle on the pitch. Click a column heading to sort.";
+    squadHint.textContent = tableView ? "Click a player, then click a circle on the pitch. Click a column heading to sort." : "Click a player, then click a circle on the pitch.";
     compareButton.textContent = "Compare two players";
   } else {
     squadHint.textContent = `Compare: click two players (${comparePicks.length} / 2 picked).${compareWarning}`;
@@ -735,7 +770,75 @@ function drawEverything() {
   }
 }
 
+// One card per player: face, position, overall, name (like FC)
+function makeCard(id) {
+  const player = SQUAD[id];
+  const card = document.createElement("div");
+  card.className = "player-card";
+  if (id === selectedPlayer) card.classList.add("selected");
+  if (comparePicks.includes(id)) card.classList.add("compare-pick");
+  if (lineup.includes(id) && !benchFinal) card.classList.add("on-pitch");
+  if (bench.includes(id) && !benchFinal) card.classList.add("bench-pick");
+  card.innerHTML = `${avatarSVG(player)}
+    <div class="card-info">
+      <div class="card-top"><span class="card-pos">${player.pos}</span><span class="card-ovr">${player.ovr}</span></div>
+      <div class="card-name">${NATIONS[player.nat].flag} ${player.name.split(" ").pop()}</div>
+    </div>`;
+  card.addEventListener("click", () => clickPlayer(id));
+  return card;
+}
+
+// A full-width line in the card grid: a heading, or the bench message.
+function addCardLine(html, className) {
+  const line = document.createElement("div");
+  line.className = className;
+  line.innerHTML = html;
+  playerCards.appendChild(line);
+  return line;
+}
+
+function drawPlayerCards() {
+  playerCards.innerHTML = "";
+  const ids = sortedIds();
+
+  // Bench picked: show Starting XI, Bench and Reserves in groups.
+  if (benchFinal && !compareMode) {
+    const groups = [
+      ["Starting XI", ids.filter((id) => lineup.includes(id))],
+      [`Bench (${bench.length}/${BENCH_SIZE})`, ids.filter((id) => bench.includes(id))],
+      ["Reserves", ids.filter((id) => !lineup.includes(id) && !bench.includes(id))],
+    ];
+    groups.forEach(([title, groupIds], i) => {
+      const heading = addCardLine(`<span>${title}</span>`, "card-group");
+      if (i === 1) {
+        const change = document.createElement("button");
+        change.className = "bench-button";
+        change.textContent = "Change bench";
+        change.addEventListener("click", () => { benchFinal = false; drawEverything(); });
+        heading.appendChild(change);
+      }
+      groupIds.forEach((id) => playerCards.appendChild(makeCard(id)));
+    });
+    return;
+  }
+
+  // Starting 11 full: ask for the bench.
+  if (pickingBench()) {
+    const line = addCardLine(
+      `<span><b>Starting XI done!</b> Click ${BENCH_SIZE} players for your bench, then press Submit. (${bench.length}/${BENCH_SIZE} picked)</span>`,
+      "bench-bar");
+    const submit = document.createElement("button");
+    submit.className = "bench-button";
+    submit.textContent = "Submit";
+    submit.disabled = bench.length !== BENCH_SIZE;
+    submit.addEventListener("click", () => { benchFinal = true; drawEverything(); });
+    line.appendChild(submit);
+  }
+  ids.forEach((id) => playerCards.appendChild(makeCard(id)));
+}
+
 function drawSquadList() {
+  drawPlayerCards();
   drawSortArrows();
   squadRows.innerHTML = "";
   sortedIds().forEach((id) => {
