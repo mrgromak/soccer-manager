@@ -10,40 +10,40 @@
 // stats = pace, shooting, passing, dribbling, defending, physical
 // ---------------------------------------------------------------
 const SQUAD = [
-  { name: "Matias Cantrell",     pos: "GK",  other: [],              ovr: 88, pot: 90, age: 24, foot: "R", nat: "ARG", stats: { pac: 48, sho: 32, pas: 60, dri: 50, def: 42, phy: 68 } },
+  { name: "Matias Cantero",     pos: "GK",  other: [],              ovr: 88, pot: 90, age: 24, foot: "R", nat: "ARG", stats: { pac: 48, sho: 32, pas: 60, dri: 50, def: 42, phy: 68 } },
   { name: "Theo Price",          pos: "GK",  other: [],              ovr: 80, pot: 88, age: 23, foot: "R", nat: "ENG", stats: { pac: 42, sho: 28, pas: 53, dri: 42, def: 30, phy: 71 } },
-  { name: "Dario Okonjo",        pos: "GK",  other: [],              ovr: 70, pot: 70, age: 34, foot: "R", nat: "ITA", stats: { pac: 38, sho: 20, pas: 45, dri: 36, def: 26, phy: 56 } },
+  { name: "Dario Orsini",        pos: "GK",  other: [],              ovr: 70, pot: 70, age: 34, foot: "R", nat: "ITA", stats: { pac: 38, sho: 20, pas: 45, dri: 36, def: 26, phy: 56 } },
   { name: "Aiden Rinaldi",       pos: "LWB", other: ["LB"],          ovr: 79, pot: 79, age: 32, foot: "L", nat: "USA", stats: { pac: 87, sho: 56, pas: 74, dri: 79, def: 70, phy: 74 } },
   { name: "Felix Duarte",        pos: "LB",  other: ["CB"],   ovr: 85, pot: 85, age: 31, foot: "L", nat: "POR", stats: { pac: 93, sho: 62, pas: 86, dri: 78, def: 91, phy: 80 } },
-  { name: "Davi Krol",           pos: "LB",  other: ["CB", "LWB"],  ovr: 83, pot: 90, age: 23, foot: "L", nat: "BRA", stats: { pac: 81, sho: 60, pas: 82, dri: 79, def: 82, phy: 80 } },
+  { name: "Davi Cardoso",           pos: "LB",  other: ["CB", "LWB"],  ovr: 83, pot: 90, age: 23, foot: "L", nat: "BRA", stats: { pac: 81, sho: 60, pas: 82, dri: 79, def: 82, phy: 80 } },
   { name: "Teo Hoffer",          pos: "CB", other: [],   ovr: 72, pot: 85, age: 17, foot: "L", nat: "GER", stats: { pac: 56, sho: 36, pas: 65, dri: 59, def: 79, phy: 74 } },
-  { name: "Andrej Szabo",        pos: "CB", other: [],   ovr: 84, pot: 86, age: 25, foot: "R", nat: "HUN", stats: { pac: 66, sho: 49, pas: 71, dri: 65, def: 89, phy: 88 } },
-  { name: "Finn Kowal",          pos: "CB",  other: [],         ovr: 87, pot: 87, age: 32, foot: "R", nat: "POL", stats: { pac: 75, sho: 49, pas: 81, dri: 75, def: 94, phy: 92 } },
-  { name: "Rory Petrov",         pos: "CB", other: [],         ovr: 71, pot: 88, age: 17, foot: "R", nat: "ENG", stats: { pac: 65, sho: 27, pas: 53, dri: 58, def: 77, phy: 79 } },
+  { name: "Andras Szabo",        pos: "CB", other: [],   ovr: 84, pot: 86, age: 25, foot: "R", nat: "HUN", stats: { pac: 66, sho: 49, pas: 71, dri: 65, def: 89, phy: 88 } },
+  { name: "Filip Kowal",          pos: "CB",  other: [],         ovr: 87, pot: 87, age: 32, foot: "R", nat: "POL", stats: { pac: 75, sho: 49, pas: 81, dri: 75, def: 94, phy: 92 } },
+  { name: "Rory Pearson",         pos: "CB", other: [],         ovr: 71, pot: 88, age: 17, foot: "R", nat: "ENG", stats: { pac: 65, sho: 27, pas: 53, dri: 58, def: 77, phy: 79 } },
   { name: "Abel Kirby",          pos: "CB", other: [],   ovr: 78, pot: 78, age: 34, foot: "R", nat: "ENG", stats: { pac: 67, sho: 35, pas: 61, dri: 64, def: 87, phy: 83 } },
-  { name: "Jamie Pellegrin",     pos: "RB",  other: ["CB"],   ovr: 84, pot: 91, age: 20, foot: "R", nat: "FRA", stats: { pac: 91, sho: 60, pas: 86, dri: 84, def: 83, phy: 82 } },
-  { name: "Iker Mori",           pos: "RB",  other: ["RWB"],         ovr: 72, pot: 87, age: 17, foot: "R", nat: "ESP", stats: { pac: 77, sho: 52, pas: 70, dri: 76, def: 73, phy: 68 } },
-  { name: "Gabriel Varga",       pos: "RWB", other: ["RM"],          ovr: 84, pot: 84, age: 27, foot: "R", nat: "CRO", stats: { pac: 92, sho: 69, pas: 85, dri: 92, def: 82, phy: 79 } },
+  { name: "Julien Pellegrin",     pos: "RB",  other: ["CB"],   ovr: 84, pot: 91, age: 20, foot: "R", nat: "FRA", stats: { pac: 91, sho: 60, pas: 86, dri: 84, def: 83, phy: 82 } },
+  { name: "Iker Morales",           pos: "RB",  other: ["RWB"],         ovr: 72, pot: 87, age: 17, foot: "R", nat: "ESP", stats: { pac: 77, sho: 52, pas: 70, dri: 76, def: 73, phy: 68 } },
+  { name: "Gabriel Vukovic",       pos: "RWB", other: ["RM"],          ovr: 84, pot: 84, age: 27, foot: "R", nat: "CRO", stats: { pac: 92, sho: 69, pas: 85, dri: 92, def: 82, phy: 79 } },
   { name: "Femi Calloway",       pos: "CDM", other: [],         ovr: 88, pot: 88, age: 25, foot: "R", nat: "ENG", stats: { pac: 82, sho: 62, pas: 87, dri: 82, def: 91, phy: 96 } },
   { name: "Tariq Lemaire",       pos: "CDM", other: [],         ovr: 79, pot: 79, age: 34, foot: "L", nat: "FRA", stats: { pac: 64, sho: 63, pas: 78, dri: 75, def: 80, phy: 76 } },
   { name: "Bruno Quintero",      pos: "CDM", other: [],  ovr: 72, pot: 84, age: 18, foot: "R", nat: "COL", stats: { pac: 59, sho: 57, pas: 73, dri: 63, def: 75, phy: 68 } },
-  { name: "Joaquin Novak",       pos: "LM",  other: ["LW"],          ovr: 82, pot: 82, age: 28, foot: "L", nat: "ARG", stats: { pac: 89, sho: 79, pas: 89, dri: 86, def: 67, phy: 77 } },
-  { name: "Mads Dunmore",        pos: "CM", other: [],   ovr: 78, pot: 78, age: 34, foot: "L", nat: "DEN", stats: { pac: 75, sho: 75, pas: 83, dri: 77, def: 61, phy: 74 } },
-  { name: "Oskar Ivanic",        pos: "CM", other: [],          ovr: 73, pot: 86, age: 19, foot: "R", nat: "SRB", stats: { pac: 65, sho: 67, pas: 76, dri: 74, def: 67, phy: 65 } },
-  { name: "Ezra Halvorsen",      pos: "CM",  other: [],  ovr: 83, pot: 83, age: 31, foot: "R", nat: "NOR", stats: { pac: 79, sho: 81, pas: 83, dri: 84, def: 65, phy: 74 } },
+  { name: "Joaquin Navarro",       pos: "LM",  other: ["LW"],          ovr: 82, pot: 82, age: 28, foot: "L", nat: "ARG", stats: { pac: 89, sho: 79, pas: 89, dri: 86, def: 67, phy: 77 } },
+  { name: "Mads Dahl",        pos: "CM", other: [],   ovr: 78, pot: 78, age: 34, foot: "L", nat: "DEN", stats: { pac: 75, sho: 75, pas: 83, dri: 77, def: 61, phy: 74 } },
+  { name: "Ognjen Ivanic",        pos: "CM", other: [],          ovr: 73, pot: 86, age: 19, foot: "R", nat: "SRB", stats: { pac: 65, sho: 67, pas: 76, dri: 74, def: 67, phy: 65 } },
+  { name: "Erik Halvorsen",      pos: "CM",  other: [],  ovr: 83, pot: 83, age: 31, foot: "R", nat: "NOR", stats: { pac: 79, sho: 81, pas: 83, dri: 84, def: 65, phy: 74 } },
   { name: "Tomas Kovacic",       pos: "CM",  other: [],  ovr: 89, pot: 89, age: 28, foot: "R", nat: "CRO", stats: { pac: 89, sho: 75, pas: 86, dri: 92, def: 78, phy: 84 } },
   { name: "Lenny Ferrand",       pos: "RM",  other: ["RWB", "RW"],   ovr: 85, pot: 85, age: 29, foot: "R", nat: "FRA", stats: { pac: 83, sho: 83, pas: 88, dri: 82, def: 66, phy: 81 } },
-  { name: "Rasmus Rademaker",    pos: "LW",  other: ["CAM"],         ovr: 84, pot: 89, age: 22, foot: "R", nat: "NED", stats: { pac: 85, sho: 86, pas: 84, dri: 86, def: 50, phy: 74 } },
-  { name: "Tobias Arroyo",       pos: "LW",  other: ["CAM", "LM"],   ovr: 73, pot: 88, age: 17, foot: "R", nat: "ESP", stats: { pac: 74, sho: 67, pas: 75, dri: 74, def: 33, phy: 59 } },
-  { name: "Callum Valdivia",     pos: "CAM", other: [],  ovr: 78, pot: 78, age: 33, foot: "R", nat: "SCO", stats: { pac: 72, sho: 75, pas: 77, dri: 80, def: 44, phy: 67 } },
+  { name: "Ruben Rademaker",    pos: "LW",  other: ["CAM"],         ovr: 84, pot: 89, age: 22, foot: "R", nat: "NED", stats: { pac: 85, sho: 86, pas: 84, dri: 86, def: 50, phy: 74 } },
+  { name: "Pablo Arroyo",       pos: "LW",  other: ["CAM", "LM"],   ovr: 73, pot: 88, age: 17, foot: "R", nat: "ESP", stats: { pac: 74, sho: 67, pas: 75, dri: 74, def: 33, phy: 59 } },
+  { name: "Callum McAllister",     pos: "CAM", other: [],  ovr: 78, pot: 78, age: 33, foot: "R", nat: "SCO", stats: { pac: 72, sho: 75, pas: 77, dri: 80, def: 44, phy: 67 } },
   { name: "Adrien Falco",        pos: "CAM", other: [],         ovr: 74, pot: 88, age: 17, foot: "R", nat: "FRA", stats: { pac: 74, sho: 78, pas: 75, dri: 73, def: 36, phy: 59 } },
   { name: "Owen Moreno",         pos: "CAM", other: [],         ovr: 89, pot: 89, age: 31, foot: "R", nat: "USA", stats: { pac: 81, sho: 82, pas: 93, dri: 97, def: 53, phy: 77 } },
-  { name: "Yusuf Teixeira",      pos: "RW",  other: ["RM", "CAM"],   ovr: 74, pot: 87, age: 18, foot: "L", nat: "POR", stats: { pac: 77, sho: 75, pas: 70, dri: 83, def: 36, phy: 58 } },
-  { name: "Jonah Haugland",      pos: "RW",  other: ["RM"],          ovr: 87, pot: 87, age: 30, foot: "R", nat: "NOR", stats: { pac: 87, sho: 91, pas: 83, dri: 87, def: 47, phy: 71 } },
+  { name: "Tiago Teixeira",      pos: "RW",  other: ["RM", "CAM"],   ovr: 74, pot: 87, age: 18, foot: "L", nat: "POR", stats: { pac: 77, sho: 75, pas: 70, dri: 83, def: 36, phy: 58 } },
+  { name: "Jakob Haugland",      pos: "RW",  other: ["RM"],          ovr: 87, pot: 87, age: 30, foot: "R", nat: "NOR", stats: { pac: 87, sho: 91, pas: 83, dri: 87, def: 47, phy: 71 } },
   { name: "Jonas Brandt",        pos: "CF",  other: [],    ovr: 90, pot: 91, age: 25, foot: "R", nat: "GER", stats: { pac: 97, sho: 88, pas: 94, dri: 97, def: 43, phy: 84 } },
-  { name: "Elias Brennan",       pos: "ST",  other: [],    ovr: 91, pot: 93, age: 27, foot: "R", nat: "IRL", stats: { pac: 98, sho: 98, pas: 81, dri: 83, def: 44, phy: 98 } },
+  { name: "Eoin Brennan",       pos: "ST",  other: [],    ovr: 91, pot: 93, age: 27, foot: "R", nat: "IRL", stats: { pac: 98, sho: 98, pas: 81, dri: 83, def: 44, phy: 98 } },
   { name: "Hugo Grieve",         pos: "ST",  other: [],    ovr: 80, pot: 87, age: 21, foot: "R", nat: "ENG", stats: { pac: 78, sho: 86, pas: 69, dri: 81, def: 39, phy: 86 } },
-  { name: "Ilya Hale",           pos: "ST",  other: [],    ovr: 85, pot: 85, age: 24, foot: "R", nat: "ENG", stats: { pac: 85, sho: 83, pas: 75, dri: 86, def: 36, phy: 86 } },
+  { name: "Isaac Hale",           pos: "ST",  other: [],    ovr: 85, pot: 85, age: 24, foot: "R", nat: "ENG", stats: { pac: 85, sho: 83, pas: 75, dri: 86, def: 36, phy: 86 } },
 ];
 
 // Nationality codes, full names and flags (decided 2026-11-16).
@@ -687,16 +687,23 @@ document.getElementById("confirm-no").addEventListener("click", () => {
 // ---------------------------------------------------------------
 const SKINS = ["#f6d7c3", "#eac3a2", "#d6a07c", "#b97f56", "#8d5a3b", "#5e3b26"];
 const HAIR_COLORS = ["#1b1b1b", "#3b2a1f", "#6b4423", "#8e3b1f", "#d8b46a"]; // black, dark brown, brown, auburn, blond
-const GREY_HAIR = "#9e9e9e";
+// How light a color is (0 = black, 1 = white), used to keep hair darker than skin.
+function lightness(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+// Hair styles we use: no bald players (Arin, 2026-11-30). 4 = bald is skipped.
+const HAIR_STYLES_USED = [0, 1, 2, 3, 5, 6];
 
 // Each feature is a "dice roll" made from the player's name, so every
 // player gets his own mix, and he looks the same every time.
 function avatarSVG(player) {
   const roll = (what, sides) => steadyNumber(player.name + "|" + what + (player.faceSeed || ""), 0, sides - 1);
   const skin = SKINS[roll("skin", SKINS.length)];
-  let hair = HAIR_COLORS[roll("hair color", HAIR_COLORS.length)];
-  if (player.age >= 32 && roll("grey", 3) === 0) hair = GREY_HAIR; // some older players go grey
-  const hairStyle = roll("hair style", 7);   // see HAIR below
+  // Hair is always darker than his skin, and never grey or white (Arin, 2026-11-30).
+  const darkerHair = HAIR_COLORS.filter((color) => lightness(color) < lightness(skin) - 0.08);
+  const hair = darkerHair[roll("hair color", darkerHair.length)];
+  const hairStyle = HAIR_STYLES_USED[roll("hair style", HAIR_STYLES_USED.length)]; // see HAIR below
   const facialHair = player.age < 20
     ? roll("facial hair", 3) === 0 ? 1 : 0   // kids: none or stubble
     : roll("facial hair", 5);                // 0 none, 1 stubble, 2 mustache, 3 goatee, 4 full beard
@@ -707,7 +714,7 @@ function avatarSVG(player) {
     // 0 short crop
     `<path d="M12 15 Q12 6 20 6 Q28 6 28 15 Q24 10 20 10 Q16 10 12 15Z" fill="${hair}"/>`,
     // 1 buzz cut
-    `<path d="M12.5 13 Q13 7 20 7 Q27 7 27.5 13 Q20 10 12.5 13Z" fill="${hair}" opacity="0.6"/>`,
+    `<path d="M12.5 13 Q13 7 20 7 Q27 7 27.5 13 Q20 10 12.5 13Z" fill="${hair}" opacity="0.9"/>`,
     // 2 curly top
     [13, 16, 20, 24, 27].map((x, i) => `<circle cx="${x}" cy="${[11, 8, 7, 8, 11][i]}" r="3.2" fill="${hair}"/>`).join(""),
     // 3 long
