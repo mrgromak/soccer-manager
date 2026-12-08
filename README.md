@@ -32,6 +32,7 @@ A soccer management game about deep, realistic tactics. Arin leads the project a
 **Now:** Phase 1, the first playable version. Goal: pick your team, set your tactics, play a match, and read a report that shows whether your tactics worked.
 
 **Waiting for Arin to test:**
+- [ ] Players on the pitch swap places instead of leaving a circle empty
 - [ ] Avatars: no grey/white hair or bald heads, hair darker than skin, names match nationalities, happy or neutral faces only
 
 **Next steps (Arin picks the order):**
@@ -45,11 +46,11 @@ A soccer management game about deep, realistic tactics. Arin leads the project a
 
 ## Session log
 
-_Newest first. What was built and tested in each session._
+_Newest first. What was built and tested in each session. If a session built nothing, that's a warning sign: we spent it deciding instead of building._
 
 | Date | What we built |
 |---|---|
-| 2026-12-08 | The game code moved to this public repo so Arin can read it. Added this page. |
+| 2026-12-08 | (Mr. Gromak, setup) The game code moved to this public repo so Arin can read it. Added this page. |
 | 2026-11-30 | Arin's colors (color-blind safe), navy pitch tilted like FC, squad as player cards below the pitch, picking 9 subs with Submit and bench swaps. Players on the pitch swap places. Avatar fixes (to test). |
 | 2026-11-16 | Out-of-position rule reworked after Arin's test, Clear Board, sorting by any column, compare two players. 15 positions, 34-player squad, flags, avatars. |
 | 2026-10-26 | Put players into positions; ratings change by position (the position chart). |
