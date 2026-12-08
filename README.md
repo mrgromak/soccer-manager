@@ -34,9 +34,9 @@ A soccer management game about deep, realistic tactics. Arin leads the project a
 
 **Waiting for Arin to test:**
 - [x] Custom formation: click Custom, then click positions one at a time (Undo removes the last). Max 1 of each side position, up to 3 of each middle one
-- [ ] Players on the pitch swap places instead of leaving a circle empty
+- [x] Players on the pitch swap places instead of leaving a circle empty
 - [x] Arin's own changes, added to the game today: "Convert position" button (pick a player, then Convert position), height and weight columns in the table with unit switches (CM/IN, KG/LBS), left/right foot rule (the weaker side is 3 OVR lower for LB/RB and LW/RW), Kovacic is now a CDM
-- [ ] Avatars: no grey/white hair or bald heads, hair darker than skin, names match nationalities, happy or neutral faces only
+- [x] Avatars: no grey/white hair or bald heads, hair darker than skin, names match nationalities, happy or neutral faces only
 
 **Next steps (Arin picks the order):**
 - [ ] Player details side panel (new screen, part 2)
