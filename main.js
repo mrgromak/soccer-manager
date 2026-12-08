@@ -132,6 +132,68 @@ const FORMATIONS = {
 };
 
 // ---------------------------------------------------------------
+// CUSTOM FORMATION (Arin, 2026-10-19 and 2026-12-08)
+// Click "Custom", then click positions one at a time to add them.
+// Each position has a fixed spot. Side positions: at most 1 each.
+// Middle positions: up to 3 each, standing side by side.
+// ---------------------------------------------------------------
+const CUSTOM_SIZE = 10; // 10 outfield players (the GK is always there)
+
+// Side positions: one fixed spot each.
+const SIDE_SPOTS = {
+  LB: { x: 15, y: 72 }, RB: { x: 85, y: 72 },
+  LWB: { x: 12, y: 58 }, RWB: { x: 88, y: 58 },
+  LM: { x: 15, y: 46 }, RM: { x: 85, y: 46 },
+  LW: { x: 15, y: 28 }, RW: { x: 85, y: 28 },
+};
+
+// Middle positions: how far up the pitch, and the spot names when there are
+// 2 (left, right) or 3 (left, right, then the middle one).
+const MIDDLE_SPOTS = {
+  CB:  { y: 76, names: ["LCB", "RCB", "CB"] },
+  CDM: { y: 60, names: ["LDM", "RDM", "CDM"] },
+  CM:  { y: 48, names: ["LCM", "RCM", "CM"] },
+  CAM: { y: 36, names: ["LAM", "RAM", "CAM"] },
+  CF:  { y: 25, names: ["LF", "RF", "CF"] },
+  ST:  { y: 14, names: ["LS", "RS", "ST"] },
+};
+const MIDDLE_MAX = 3;
+
+// The order the buttons appear in, from the back to the front.
+const CUSTOM_BUTTONS = ["LB", "CB", "RB", "LWB", "CDM", "RWB", "LM", "CM", "RM", "CAM", "LW", "CF", "RW", "ST"];
+
+let customPicks = []; // the positions picked so far, in the order they were clicked
+
+// How many more of this position can be added?
+function canAddCustom(position) {
+  if (customPicks.length >= CUSTOM_SIZE) return false;
+  const already = customPicks.filter((p) => p === position).length;
+  return MIDDLE_SPOTS[position] ? already < MIDDLE_MAX : already < 1;
+}
+
+// Turn the picks into spots on the pitch. Circle numbers follow the click order,
+// so the 1st pick is circle 1, the 2nd is circle 2, and so on.
+function customSpots() {
+  return [GK, ...customPicks.map((position, i) => {
+    if (SIDE_SPOTS[position]) return { label: position, ...SIDE_SPOTS[position] };
+    const middle = MIDDLE_SPOTS[position];
+    const howMany = customPicks.filter((p) => p === position).length;
+    const which = customPicks.slice(0, i).filter((p) => p === position).length; // 0 = first of these
+    if (howMany === 1) return { label: position, x: 50, y: middle.y };
+    const x = [37, 63, 50][which];
+    const wideX = howMany === 3 ? [28, 72, 50][which] : x;
+    // A third CB stands a little deeper, like the 3-2-4-1.
+    const y = position === "CB" && which === 2 ? middle.y + 2 : middle.y;
+    return { label: middle.names[which], x: wideX, y };
+  })];
+}
+
+// The spots of whichever formation is picked now.
+function currentSpots() {
+  return currentFormation === "Custom" ? customSpots() : FORMATIONS[currentFormation];
+}
+
+// ---------------------------------------------------------------
 // THE POSITION CHART (briefs/tactics-board.md), 15 positions (2026-11-16)
 // none  = he can play these with no overall loss
 // small = he can play these with a small loss (1 to 5)
@@ -412,7 +474,7 @@ const counter = document.getElementById("counter");
 // ---------------------------------------------------------------
 // FORMATION BUTTONS
 // ---------------------------------------------------------------
-for (const name in FORMATIONS) {
+for (const name of [...Object.keys(FORMATIONS), "Custom"]) {
   const button = document.createElement("button");
   button.textContent = name;
   button.addEventListener("click", () => {
@@ -420,6 +482,48 @@ for (const name in FORMATIONS) {
     drawEverything();
   });
   buttonRow.appendChild(button);
+}
+
+// The Custom picker: one button per position, plus Undo.
+// A player whose circle isn't built yet waits, and appears when his circle number is added.
+const customPicker = document.getElementById("custom-picker");
+
+function drawCustomPicker() {
+  customPicker.classList.toggle("hidden", currentFormation !== "Custom");
+  if (currentFormation !== "Custom") return;
+  customPicker.innerHTML = "";
+
+  const status = document.createElement("div");
+  status.className = "custom-status";
+  if (customPicks.length === CUSTOM_SIZE) {
+    status.textContent = "Custom formation complete ✓ (Undo to change it)";
+    status.classList.add("done");
+  } else {
+    status.textContent = `Click positions to add them: ${customPicks.length} / ${CUSTOM_SIZE}`;
+  }
+  customPicker.appendChild(status);
+
+  for (const position of CUSTOM_BUTTONS) {
+    const button = document.createElement("button");
+    button.textContent = position;
+    button.disabled = !canAddCustom(position);
+    button.addEventListener("click", () => {
+      if (!canAddCustom(position)) return;
+      customPicks.push(position);
+      drawEverything();
+    });
+    customPicker.appendChild(button);
+  }
+
+  const undo = document.createElement("button");
+  undo.textContent = "Undo";
+  undo.className = "undo";
+  undo.disabled = customPicks.length === 0;
+  undo.addEventListener("click", () => {
+    customPicks.pop();
+    drawEverything();
+  });
+  customPicker.appendChild(undo);
 }
 
 // ---------------------------------------------------------------
@@ -495,7 +599,7 @@ function clickCircle(slot) {
   const newName = SQUAD[selectedPlayer].name;
   const oldName = SQUAD[playerThere].name;
   askQuestion(
-    `${oldName} is already playing ${FORMATIONS[currentFormation][slot].label}. Do you want to replace him with ${newName}?`,
+    `${oldName} is already playing ${currentSpots()[slot].label}. Do you want to replace him with ${newName}?`,
     `Yes, replace ${oldName}`,
     `No, keep ${newName} off the pitch`,
     () => putInCircle(selectedPlayer, slot)
@@ -933,6 +1037,7 @@ for (const player of SQUAD) {
 function drawEverything() {
   drawSquadList();
   drawCompare();
+  drawCustomPicker();
   drawPitch();
   drawCounter();
   convertButton.disabled = selectedPlayer === null || compareMode;
@@ -1050,7 +1155,7 @@ function drawSquadList() {
 function drawPitch() {
   document.querySelectorAll(".spot").forEach((spot) => spot.remove());
 
-  FORMATIONS[currentFormation].forEach((place, slot) => {
+  currentSpots().forEach((place, slot) => {
     const id = lineup[slot];
 
     // Each spot = position label, the circle, and the player's name.

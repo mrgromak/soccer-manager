@@ -34,7 +34,7 @@ _Give this whole file to an AI (ChatGPT, Claude, Gemini, ...) before asking it t
 A soccer management game, inspired by EA Sports FC 27 Career Mode, but with **deeper tactics**. Made-up clubs and players in real countries (version 1: the top division of England, Spain, Germany, Italy and France). You manage from the sideline: pick the team, set tactics, play a match, and read a report showing whether your tactics worked. You don't control players in version 1.
 
 ## What's built so far (the tactics board)
-- **Formations:** 4-2-3-1, 4-3-3, 4-4-2, 3-2-4-1. Our team attacks upward. Changing formation keeps players in the same circle numbers.
+- **Formations:** 4-2-3-1, 4-3-3, 4-4-2, 3-2-4-1, and **Custom** (click positions one at a time to add them, Undo removes the last; at most 1 of each side position, up to 3 of each middle one, standing side by side). Our team attacks upward. Changing formation keeps players in the same circle numbers.
 - **Pitch:** navy with stripes, wide like FC, tilted back 45°. Players show as circles with avatars, flags and names.
 - **Squad:** 34 made-up players (GK 3, CB 5, LB 2, RB 2, LWB 1, RWB 1, CDM 4, CM 3, CAM 3, LM 1, RM 1, LW 2, RW 2, CF 1, ST 3), shown as FC-style cards below the pitch. **Table view** shows every stat, height and weight, and you can sort by any column.
 - **Placing players:** click a player, then a circle. Moving a player onto a teammate's circle **swaps** them, so no circle is left empty.
@@ -55,8 +55,7 @@ A soccer management game, inspired by EA Sports FC 27 Career Mode, but with **de
 - **Player names** match their nationality.
 
 ## What's next (Arin picks the order)
-1. **Custom formation** (next). Pick "Custom" and choose any 10 outfield positions. Each position has a fixed spot, and repeated positions stand side by side. At most **1** of each side position (LB, RB, LWB, RWB, LM, RM, LW, RW) and up to **3** of each middle one (CB, CDM, CM, CAM, CF, ST). Players keep their circle numbers when you switch. No saving or naming custom formations yet. _Still to decide: how you pick them (counters with + and −, clicking one at a time, or starting from an existing formation)._
-2. Player details side panel.
-3. A few made-up clubs and players. Before this, give each player an `id` instead of finding him by his place in the `SQUAD` list.
-4. A simple match engine: uses the formation and ratings, and gives a result plus a written summary.
-5. Later: player roles (up to 3 choices per situation, in priority order), set pieces, captain, tall player cards, saving your career, transfers, academies (U12 to U21).
+1. Player details side panel.
+2. A few made-up clubs and players. Before this, give each player an `id` instead of finding him by his place in the `SQUAD` list.
+3. A simple match engine: uses the formation and ratings, and gives a result plus a written summary.
+4. Later: player roles (up to 3 choices per situation, in priority order), set pieces, captain, tall player cards, saving and naming custom formations, saving your career, transfers, academies (U12 to U21).
