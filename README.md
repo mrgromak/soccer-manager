@@ -10,6 +10,13 @@ A soccer management game about deep, realistic tactics. Arin leads the project a
 2. Click a commit to see exactly what changed: **green** lines were added, **red** lines were removed.
 3. Good questions to ask: does the change match what you asked for? Did it change anything you didn't ask for?
 
+## Working on the game between sessions (with another AI)
+
+1. **Get the latest game:** on this page, click the green **Code** button, then **Download ZIP**. Unzip it. Open `index.html` in Chrome to play.
+2. **Give the AI `AI-CONTEXT.md` first**, then the game file you want changed (`index.html`, `style.css` or `main.js`), then your request.
+3. **Bring it back:** put the changed files plus the AI's list of what it changed in your shared Google Drive folder before the next session. The main project adds the changes in, and you test them.
+4. Always start from a fresh download. An old copy can undo newer work.
+
 ## What each file does
 
 | File | What it's for |
@@ -17,7 +24,7 @@ A soccer management game about deep, realistic tactics. Arin leads the project a
 | `index.html` | The page's layout: what's on the screen (pitch, squad, buttons) |
 | `style.css` | How it looks: colors, sizes, the tilted pitch, player cards |
 | `main.js` | How it works: the squad, the rules, and what happens when you click |
-| `AI-CONTEXT.md` | Everything another AI (like ChatGPT) needs to know before changing the game. Give it the whole file first. |
+| `AI-CONTEXT.md` | Context for any AI coding assistant (like ChatGPT) before it changes the game. See "Working on the game between sessions" above. |
 
 `main.js` is split into sections with headings in CAPITALS. To jump to one, open the file and search for its heading (Ctrl+F):
 

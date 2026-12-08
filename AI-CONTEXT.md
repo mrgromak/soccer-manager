@@ -1,24 +1,18 @@
 # Context for any AI coding assistant
 
-_Give this whole file to an AI (ChatGPT, Claude, Gemini, ...) before asking it to change the game. Last updated 2026-12-08._
+_Read this before changing any code in this project. Last updated 2026-12-08._
 
 ## Who you are working with
 - **Arin** is the project lead and makes the design decisions. He is a beginner at coding: use plain language, explain any technical word, and keep explanations short.
 - The main goal of the project is **learning to direct an AI well**. The game is what we build while practicing.
 - **Top priority of the game: deep, realistic tactics.** Every option should be something a real coach would recognize.
 
-## Working between sessions
-1. **Get the latest game:** go to https://github.com/mrgromak/soccer-manager, click the green **Code** button, then **Download ZIP**. Unzip it. Open `index.html` in Chrome to play.
-2. **Give the AI this file first**, then the game file you want changed (`index.html`, `style.css` or `main.js`), then your request.
-3. **Bring it back:** put the changed files plus the AI's list of what it changed in your shared Google Drive folder before the next session. The main project adds the changes in, and you test them.
-4. Always start from a fresh download. An old copy can undo newer work.
-
 ## Rules for changing the code
 1. **Plain HTML, CSS and JavaScript only.** No frameworks, no build tools, no npm, no libraries. It must run on a **Chromebook** by opening `index.html` in Chrome.
 2. **Click to pick, click to place.** No dragging.
 3. **Small steps.** Make one change Arin can test, then stop.
 4. **Don't rewrite or merge everything into one file.** The game is three files: `index.html`, `style.css`, `main.js`. Keep that split.
-5. **When you're done, give Arin a short list of exactly what you changed** (which file, which section, what it does now). He brings that list back to the main project so nothing newer gets overwritten.
+5. **When you're done, give Arin a short list of exactly what you changed** (which file, which section, what it does now). The list is used to add your changes into the main project without overwriting newer work.
 6. **Don't change things he didn't ask for.** If you think something else should change, suggest it instead.
 7. Keep the existing comments. They often say when and why a rule was decided.
 8. If an idea is too hard or won't work well, say so plainly and offer a simpler way.
