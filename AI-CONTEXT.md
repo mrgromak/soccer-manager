@@ -10,7 +10,7 @@ _Give this whole file to an AI (ChatGPT, Claude, Gemini, ...) before asking it t
 ## Working between sessions
 1. **Get the latest game:** go to https://github.com/mrgromak/soccer-manager, click the green **Code** button, then **Download ZIP**. Unzip it. Open `index.html` in Chrome to play.
 2. **Give the AI this file first**, then the game file you want changed (`index.html`, `style.css` or `main.js`), then your request.
-3. **Bring it back:** at the next session, bring the changed files plus the AI's list of what it changed. The main project adds the changes in, and you test them.
+3. **Bring it back:** put the changed files plus the AI's list of what it changed in your shared Google Drive folder before the next session. The main project adds the changes in, and you test them.
 4. Always start from a fresh download. An old copy can undo newer work.
 
 ## Rules for changing the code
