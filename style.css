@@ -184,7 +184,8 @@ tbody tr.on-pitch.selected {
 
 #compare-button,
 #view-button,
-#compare-back {
+#compare-back,
+#convert-button {
   font-size: 14px;
   padding: 4px 12px;
   border: 2px solid var(--white);
@@ -198,9 +199,137 @@ tbody tr.on-pitch.selected {
 #compare-button:hover,
 #view-button:hover,
 #compare-back:hover,
+#convert-button:hover:not(:disabled),
 #compare-button.on {
   background: var(--white);
   color: var(--bg);
+}
+
+#convert-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+#table-unit-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 6px;
+  flex-wrap: wrap;
+}
+
+.measurement-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.unit-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.unit-control select,
+#convert-position {
+  background: var(--panel-2);
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+#squad-table {
+  min-width: 1050px;
+}
+
+#convert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#convert-modal.hidden { display: none; }
+
+.convert-box {
+  width: min(400px, 100%);
+  background: var(--panel);
+  border: 2px solid var(--green);
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.convert-box h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.convert-box p {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.convert-box label {
+  display: block;
+  margin: 14px 0 8px;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+#convert-position {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  font-size: 15px;
+}
+
+#convert-preview {
+  min-height: 38px;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.convert-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.convert-actions button {
+  flex: 1;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#convert-apply {
+  background: var(--green);
+  color: var(--bg);
+  font-weight: bold;
+}
+
+#convert-apply:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#convert-cancel {
+  background: var(--line);
+  color: white;
 }
 
 tbody tr.compare-pick {
@@ -544,6 +673,8 @@ th.sorted {
 .tool-buttons {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 #player-cards {
@@ -680,3 +811,4 @@ th.sorted {
   outline: 2px solid var(--white);
   background: #2c1f7a;
 }
+

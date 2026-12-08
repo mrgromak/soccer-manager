@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------
 // TEST SQUAD (made up): 34 players like a pro squad (decided 2026-11-16):
-// GK 3, CB 5, LB 2, RB 2, LWB 1, RWB 1, CDM 3, CM 4, CAM 3, LM 1, RM 1,
+// GK 3, CB 5, LB 2, RB 2, LWB 1, RWB 1, CDM 4, CM 3, CAM 3, LM 1, RM 1,
 // LW 2, RW 2, CF 1, ST 3. Average overall about 81 (like a top club:
 // stars 88-91, regulars 80-87, backups 76-79, young players 71-74,
 // third keeper 70), average age 25.5.
@@ -10,40 +10,40 @@
 // stats = pace, shooting, passing, dribbling, defending, physical
 // ---------------------------------------------------------------
 const SQUAD = [
-  { name: "Matias Cantero",     pos: "GK",  other: [],              ovr: 88, pot: 90, age: 24, foot: "R", nat: "ARG", stats: { pac: 48, sho: 32, pas: 60, dri: 50, def: 42, phy: 68 } },
-  { name: "Theo Price",          pos: "GK",  other: [],              ovr: 80, pot: 88, age: 23, foot: "R", nat: "ENG", stats: { pac: 42, sho: 28, pas: 53, dri: 42, def: 30, phy: 71 } },
-  { name: "Dario Orsini",        pos: "GK",  other: [],              ovr: 70, pot: 70, age: 34, foot: "R", nat: "ITA", stats: { pac: 38, sho: 20, pas: 45, dri: 36, def: 26, phy: 56 } },
-  { name: "Aiden Rinaldi",       pos: "LWB", other: ["LB"],          ovr: 79, pot: 79, age: 32, foot: "L", nat: "USA", stats: { pac: 87, sho: 56, pas: 74, dri: 79, def: 70, phy: 74 } },
-  { name: "Felix Duarte",        pos: "LB",  other: ["CB"],   ovr: 85, pot: 85, age: 31, foot: "L", nat: "POR", stats: { pac: 93, sho: 62, pas: 86, dri: 78, def: 91, phy: 80 } },
-  { name: "Davi Cardoso",           pos: "LB",  other: ["CB", "LWB"],  ovr: 83, pot: 90, age: 23, foot: "L", nat: "BRA", stats: { pac: 81, sho: 60, pas: 82, dri: 79, def: 82, phy: 80 } },
-  { name: "Teo Hoffer",          pos: "CB", other: [],   ovr: 72, pot: 85, age: 17, foot: "L", nat: "GER", stats: { pac: 56, sho: 36, pas: 65, dri: 59, def: 79, phy: 74 } },
-  { name: "Andras Szabo",        pos: "CB", other: [],   ovr: 84, pot: 86, age: 25, foot: "R", nat: "HUN", stats: { pac: 66, sho: 49, pas: 71, dri: 65, def: 89, phy: 88 } },
-  { name: "Filip Kowal",          pos: "CB",  other: [],         ovr: 87, pot: 87, age: 32, foot: "R", nat: "POL", stats: { pac: 75, sho: 49, pas: 81, dri: 75, def: 94, phy: 92 } },
-  { name: "Rory Pearson",         pos: "CB", other: [],         ovr: 71, pot: 88, age: 17, foot: "R", nat: "ENG", stats: { pac: 65, sho: 27, pas: 53, dri: 58, def: 77, phy: 79 } },
-  { name: "Abel Kirby",          pos: "CB", other: [],   ovr: 78, pot: 78, age: 34, foot: "R", nat: "ENG", stats: { pac: 67, sho: 35, pas: 61, dri: 64, def: 87, phy: 83 } },
-  { name: "Julien Pellegrin",     pos: "RB",  other: ["CB"],   ovr: 84, pot: 91, age: 20, foot: "R", nat: "FRA", stats: { pac: 91, sho: 60, pas: 86, dri: 84, def: 83, phy: 82 } },
-  { name: "Iker Morales",           pos: "RB",  other: ["RWB"],         ovr: 72, pot: 87, age: 17, foot: "R", nat: "ESP", stats: { pac: 77, sho: 52, pas: 70, dri: 76, def: 73, phy: 68 } },
-  { name: "Gabriel Vukovic",       pos: "RWB", other: ["RM"],          ovr: 84, pot: 84, age: 27, foot: "R", nat: "CRO", stats: { pac: 92, sho: 69, pas: 85, dri: 92, def: 82, phy: 79 } },
-  { name: "Femi Calloway",       pos: "CDM", other: [],         ovr: 88, pot: 88, age: 25, foot: "R", nat: "ENG", stats: { pac: 82, sho: 62, pas: 87, dri: 82, def: 91, phy: 96 } },
-  { name: "Tariq Lemaire",       pos: "CDM", other: [],         ovr: 79, pot: 79, age: 34, foot: "L", nat: "FRA", stats: { pac: 64, sho: 63, pas: 78, dri: 75, def: 80, phy: 76 } },
-  { name: "Bruno Quintero",      pos: "CDM", other: [],  ovr: 72, pot: 84, age: 18, foot: "R", nat: "COL", stats: { pac: 59, sho: 57, pas: 73, dri: 63, def: 75, phy: 68 } },
-  { name: "Joaquin Navarro",       pos: "LM",  other: ["LW"],          ovr: 82, pot: 82, age: 28, foot: "L", nat: "ARG", stats: { pac: 89, sho: 79, pas: 89, dri: 86, def: 67, phy: 77 } },
-  { name: "Mads Dahl",        pos: "CM", other: [],   ovr: 78, pot: 78, age: 34, foot: "L", nat: "DEN", stats: { pac: 75, sho: 75, pas: 83, dri: 77, def: 61, phy: 74 } },
-  { name: "Ognjen Ivanic",        pos: "CM", other: [],          ovr: 73, pot: 86, age: 19, foot: "R", nat: "SRB", stats: { pac: 65, sho: 67, pas: 76, dri: 74, def: 67, phy: 65 } },
-  { name: "Erik Halvorsen",      pos: "CM",  other: [],  ovr: 83, pot: 83, age: 31, foot: "R", nat: "NOR", stats: { pac: 79, sho: 81, pas: 83, dri: 84, def: 65, phy: 74 } },
-  { name: "Tomas Kovacic",       pos: "CM",  other: [],  ovr: 89, pot: 89, age: 28, foot: "R", nat: "CRO", stats: { pac: 89, sho: 75, pas: 86, dri: 92, def: 78, phy: 84 } },
-  { name: "Lenny Ferrand",       pos: "RM",  other: ["RWB", "RW"],   ovr: 85, pot: 85, age: 29, foot: "R", nat: "FRA", stats: { pac: 83, sho: 83, pas: 88, dri: 82, def: 66, phy: 81 } },
-  { name: "Ruben Rademaker",    pos: "LW",  other: ["CAM"],         ovr: 84, pot: 89, age: 22, foot: "R", nat: "NED", stats: { pac: 85, sho: 86, pas: 84, dri: 86, def: 50, phy: 74 } },
-  { name: "Pablo Arroyo",       pos: "LW",  other: ["CAM", "LM"],   ovr: 73, pot: 88, age: 17, foot: "R", nat: "ESP", stats: { pac: 74, sho: 67, pas: 75, dri: 74, def: 33, phy: 59 } },
-  { name: "Callum McAllister",     pos: "CAM", other: [],  ovr: 78, pot: 78, age: 33, foot: "R", nat: "SCO", stats: { pac: 72, sho: 75, pas: 77, dri: 80, def: 44, phy: 67 } },
-  { name: "Adrien Falco",        pos: "CAM", other: [],         ovr: 74, pot: 88, age: 17, foot: "R", nat: "FRA", stats: { pac: 74, sho: 78, pas: 75, dri: 73, def: 36, phy: 59 } },
-  { name: "Owen Moreno",         pos: "CAM", other: [],         ovr: 89, pot: 89, age: 31, foot: "R", nat: "USA", stats: { pac: 81, sho: 82, pas: 93, dri: 97, def: 53, phy: 77 } },
-  { name: "Tiago Teixeira",      pos: "RW",  other: ["RM", "CAM"],   ovr: 74, pot: 87, age: 18, foot: "L", nat: "POR", stats: { pac: 77, sho: 75, pas: 70, dri: 83, def: 36, phy: 58 } },
-  { name: "Jakob Haugland",      pos: "RW",  other: ["RM"],          ovr: 87, pot: 87, age: 30, foot: "R", nat: "NOR", stats: { pac: 87, sho: 91, pas: 83, dri: 87, def: 47, phy: 71 } },
-  { name: "Jonas Brandt",        pos: "CF",  other: [],    ovr: 90, pot: 91, age: 25, foot: "R", nat: "GER", stats: { pac: 97, sho: 88, pas: 94, dri: 97, def: 43, phy: 84 } },
-  { name: "Eoin Brennan",       pos: "ST",  other: [],    ovr: 91, pot: 93, age: 27, foot: "R", nat: "IRL", stats: { pac: 98, sho: 98, pas: 81, dri: 83, def: 44, phy: 98 } },
-  { name: "Hugo Grieve",         pos: "ST",  other: [],    ovr: 80, pot: 87, age: 21, foot: "R", nat: "ENG", stats: { pac: 78, sho: 86, pas: 69, dri: 81, def: 39, phy: 86 } },
-  { name: "Isaac Hale",           pos: "ST",  other: [],    ovr: 85, pot: 85, age: 24, foot: "R", nat: "ENG", stats: { pac: 85, sho: 83, pas: 75, dri: 86, def: 36, phy: 86 } },
+  { name: "Matias Cantero",     pos: "GK",  other: [],              ovr: 88, pot: 90, age: 24, foot: "R", nat: "ARG", heightCm: 196, weightKg: 92, stats: { pac: 48, sho: 32, pas: 60, dri: 50, def: 42, phy: 68 } },
+  { name: "Theo Price",          pos: "GK",  other: [],              ovr: 80, pot: 88, age: 23, foot: "R", nat: "ENG", heightCm: 191, weightKg: 88, stats: { pac: 42, sho: 28, pas: 53, dri: 42, def: 30, phy: 71 } },
+  { name: "Dario Orsini",        pos: "GK",  other: [],              ovr: 70, pot: 70, age: 34, foot: "R", nat: "ITA", heightCm: 194, weightKg: 89, stats: { pac: 38, sho: 20, pas: 45, dri: 36, def: 26, phy: 56 } },
+  { name: "Aiden Rinaldi",       pos: "LWB", other: ["LB"],          ovr: 79, pot: 79, age: 32, foot: "L", nat: "USA", heightCm: 178, weightKg: 72, stats: { pac: 87, sho: 56, pas: 74, dri: 79, def: 70, phy: 74 } },
+  { name: "Felix Duarte",        pos: "LB",  other: ["CB"],   ovr: 85, pot: 85, age: 31, foot: "L", nat: "POR", heightCm: 181, weightKg: 74, stats: { pac: 93, sho: 62, pas: 86, dri: 78, def: 91, phy: 80 } },
+  { name: "Davi Cardoso",           pos: "LB",  other: ["CB", "LWB"],  ovr: 83, pot: 90, age: 23, foot: "L", nat: "BRA", heightCm: 179, weightKg: 72, stats: { pac: 81, sho: 60, pas: 82, dri: 79, def: 82, phy: 80 } },
+  { name: "Teo Hoffer",          pos: "CB", other: [],   ovr: 72, pot: 85, age: 17, foot: "L", nat: "GER", heightCm: 186, weightKg: 79, stats: { pac: 56, sho: 36, pas: 65, dri: 59, def: 79, phy: 74 } },
+  { name: "Andras Szabo",        pos: "CB", other: [],   ovr: 84, pot: 86, age: 25, foot: "R", nat: "HUN", heightCm: 191, weightKg: 86, stats: { pac: 66, sho: 49, pas: 71, dri: 65, def: 89, phy: 88 } },
+  { name: "Filip Kowal",          pos: "CB",  other: [],         ovr: 87, pot: 87, age: 32, foot: "R", nat: "POL", heightCm: 193, weightKg: 91, stats: { pac: 75, sho: 49, pas: 81, dri: 75, def: 94, phy: 92 } },
+  { name: "Rory Pearson",         pos: "CB", other: [],         ovr: 71, pot: 88, age: 17, foot: "R", nat: "ENG", heightCm: 188, weightKg: 80, stats: { pac: 65, sho: 27, pas: 53, dri: 58, def: 77, phy: 79 } },
+  { name: "Abel Kirby",          pos: "CB", other: [],   ovr: 78, pot: 78, age: 34, foot: "R", nat: "ENG", heightCm: 190, weightKg: 87, stats: { pac: 67, sho: 35, pas: 61, dri: 64, def: 87, phy: 83 } },
+  { name: "Julien Pellegrin",     pos: "RB",  other: ["CB"],   ovr: 84, pot: 91, age: 20, foot: "R", nat: "FRA", heightCm: 180, weightKg: 73, stats: { pac: 91, sho: 60, pas: 86, dri: 84, def: 83, phy: 82 } },
+  { name: "Iker Morales",           pos: "RB",  other: ["RWB"],         ovr: 72, pot: 87, age: 17, foot: "R", nat: "ESP", heightCm: 176, weightKg: 68, stats: { pac: 77, sho: 52, pas: 70, dri: 76, def: 73, phy: 68 } },
+  { name: "Gabriel Vukovic",       pos: "RWB", other: ["RM"],          ovr: 84, pot: 84, age: 27, foot: "R", nat: "CRO", heightCm: 179, weightKg: 73, stats: { pac: 92, sho: 69, pas: 85, dri: 92, def: 82, phy: 79 } },
+  { name: "Femi Calloway",       pos: "CDM", other: [],         ovr: 88, pot: 88, age: 25, foot: "R", nat: "ENG", heightCm: 189, weightKg: 86, stats: { pac: 82, sho: 62, pas: 87, dri: 82, def: 91, phy: 96 } },
+  { name: "Tariq Lemaire",       pos: "CDM", other: [],         ovr: 79, pot: 79, age: 34, foot: "L", nat: "FRA", heightCm: 186, weightKg: 83, stats: { pac: 64, sho: 63, pas: 78, dri: 75, def: 80, phy: 76 } },
+  { name: "Bruno Quintero",      pos: "CDM", other: [],  ovr: 72, pot: 84, age: 18, foot: "R", nat: "COL", heightCm: 184, weightKg: 77, stats: { pac: 59, sho: 57, pas: 73, dri: 63, def: 75, phy: 68 } },
+  { name: "Tomas Kovacic",       pos: "CDM", other: ["CM"], ovr: 89, pot: 89, age: 28, foot: "R", nat: "CRO", heightCm: 182, weightKg: 77, stats: { pac: 89, sho: 75, pas: 86, dri: 92, def: 78, phy: 84 } },
+  { name: "Joaquin Navarro",       pos: "LM",  other: ["LW"],          ovr: 82, pot: 82, age: 28, foot: "L", nat: "ARG", heightCm: 181, weightKg: 74, stats: { pac: 89, sho: 79, pas: 89, dri: 86, def: 67, phy: 77 } },
+  { name: "Mads Dahl",        pos: "CM", other: [],   ovr: 78, pot: 78, age: 34, foot: "L", nat: "DEN", heightCm: 183, weightKg: 75, stats: { pac: 75, sho: 75, pas: 83, dri: 77, def: 61, phy: 74 } },
+  { name: "Ognjen Ivanic",        pos: "CM", other: [],          ovr: 73, pot: 86, age: 19, foot: "R", nat: "SRB", heightCm: 180, weightKg: 71, stats: { pac: 65, sho: 67, pas: 76, dri: 74, def: 67, phy: 65 } },
+  { name: "Erik Halvorsen",      pos: "CM",  other: [],  ovr: 83, pot: 83, age: 31, foot: "R", nat: "NOR", heightCm: 184, weightKg: 77, stats: { pac: 79, sho: 81, pas: 83, dri: 84, def: 65, phy: 74 } },
+  { name: "Lenny Ferrand",       pos: "RM",  other: ["RWB", "RW"],   ovr: 85, pot: 85, age: 29, foot: "R", nat: "FRA", heightCm: 182, weightKg: 74, stats: { pac: 83, sho: 83, pas: 88, dri: 82, def: 66, phy: 81 } },
+  { name: "Ruben Rademaker",    pos: "LW",  other: ["CAM"],         ovr: 84, pot: 89, age: 22, foot: "R", nat: "NED", heightCm: 178, weightKg: 71, stats: { pac: 85, sho: 86, pas: 84, dri: 86, def: 50, phy: 74 } },
+  { name: "Pablo Arroyo",       pos: "LW",  other: ["CAM", "LM"],   ovr: 73, pot: 88, age: 17, foot: "R", nat: "ESP", heightCm: 173, weightKg: 65, stats: { pac: 74, sho: 67, pas: 75, dri: 74, def: 33, phy: 59 } },
+  { name: "Callum McAllister",     pos: "CAM", other: [],  ovr: 78, pot: 78, age: 33, foot: "R", nat: "SCO", heightCm: 177, weightKg: 71, stats: { pac: 72, sho: 75, pas: 77, dri: 80, def: 44, phy: 67 } },
+  { name: "Adrien Falco",        pos: "CAM", other: [],         ovr: 74, pot: 88, age: 17, foot: "R", nat: "FRA", heightCm: 174, weightKg: 65, stats: { pac: 74, sho: 78, pas: 75, dri: 73, def: 36, phy: 59 } },
+  { name: "Owen Moreno",         pos: "CAM", other: [],         ovr: 89, pot: 89, age: 31, foot: "R", nat: "USA", heightCm: 179, weightKg: 73, stats: { pac: 81, sho: 82, pas: 93, dri: 97, def: 53, phy: 77 } },
+  { name: "Tiago Teixeira",      pos: "RW",  other: ["RM", "CAM"],   ovr: 74, pot: 87, age: 18, foot: "L", nat: "POR", heightCm: 175, weightKg: 67, stats: { pac: 77, sho: 75, pas: 70, dri: 83, def: 36, phy: 58 } },
+  { name: "Jakob Haugland",      pos: "RW",  other: ["RM"],          ovr: 87, pot: 87, age: 30, foot: "R", nat: "NOR", heightCm: 178, weightKg: 72, stats: { pac: 87, sho: 91, pas: 83, dri: 87, def: 47, phy: 71 } },
+  { name: "Jonas Brandt",        pos: "CF",  other: [],    ovr: 90, pot: 91, age: 25, foot: "R", nat: "GER", heightCm: 185, weightKg: 80, stats: { pac: 97, sho: 88, pas: 94, dri: 97, def: 43, phy: 84 } },
+  { name: "Eoin Brennan",       pos: "ST",  other: [],    ovr: 91, pot: 93, age: 27, foot: "R", nat: "IRL", heightCm: 191, weightKg: 88, stats: { pac: 98, sho: 98, pas: 81, dri: 83, def: 44, phy: 98 } },
+  { name: "Hugo Grieve",         pos: "ST",  other: [],    ovr: 80, pot: 87, age: 21, foot: "R", nat: "ENG", heightCm: 188, weightKg: 83, stats: { pac: 78, sho: 86, pas: 69, dri: 81, def: 39, phy: 86 } },
+  { name: "Isaac Hale",           pos: "ST",  other: [],    ovr: 85, pot: 85, age: 24, foot: "R", nat: "ENG", heightCm: 186, weightKg: 81, stats: { pac: 85, sho: 83, pas: 75, dri: 86, def: 36, phy: 86 } },
 ];
 
 // Nationality codes, full names and flags (decided 2026-11-16).
@@ -156,12 +156,19 @@ const CHART = {
 
 // Spots on the pitch are named by place (LCB, RCB, LS, RS, ...).
 // Each spot is played as one of the 15 positions (decided 2026-11-16).
-const SPOT_POSITION = {
-  LCB: "CB", RCB: "CB", LDM: "CDM", RDM: "CDM", LCM: "CM", RCM: "CM",
-  LAM: "CAM", RAM: "CAM", LF: "CF", RF: "CF", LS: "ST", RS: "ST",
+// Normalize both pitch-slot labels and player position labels to the same
+// base position. This makes LDM/RDM count as CDM, LCM/RCM as CM, etc.
+const POSITION_ALIASES = {
+  LCB: "CB", RCB: "CB",
+  LDM: "CDM", RDM: "CDM",
+  LCM: "CM", RCM: "CM",
+  LAM: "CAM", RAM: "CAM",
+  LF: "CF", RF: "CF",
+  LS: "ST", RS: "ST",
 };
-function positionOf(spot) {
-  return SPOT_POSITION[spot] || spot;
+function positionOf(position) {
+  const normalized = String(position ?? "").trim().toUpperCase();
+  return POSITION_ALIASES[normalized] || normalized;
 }
 
 // ---------------------------------------------------------------
@@ -272,17 +279,58 @@ function fit(statList, target) {
 
 // How much overall a player loses at a position.
 // A negative number means a boost (his stats suit it even better).
+// Footedness side pairs. In each pair, the second position is exactly
+// 3 OVR below the first for that foot. The ordinary position-fit calculation
+// is used for the stronger-side position, then the weaker side is 3 lower.
+const FOOTEDNESS_SIDE_PENALTY = 3;
+const FOOTEDNESS_SIDE_PAIRS = {
+  R: [["RB", "LB"], ["LW", "RW"]],
+  L: [["LB", "RB"], ["RW", "LW"]],
+};
+
 function lossAt(player, spot) {
+  const target = positionOf(spot);
+  const pairs = FOOTEDNESS_SIDE_PAIRS[String(player.foot || "").toUpperCase()] || [];
+  const pair = pairs.find(([stronger, weaker]) => target === stronger || target === weaker);
+
+  if (!pair) return standardLossAt(player, target);
+
+  const [stronger, weaker] = pair;
+  const myPositions = [player.pos, ...(player.other || [])].map(positionOf);
+
+  // Main and secondary positions always keep the player's full listed OVR.
+  // If the weaker-side position is natural, give the stronger-side position
+  // the matching +3 so the side-to-side difference remains exact.
+  if (myPositions.includes(stronger) && myPositions.includes(weaker)) return 0;
+  if (myPositions.includes(target)) return 0;
+
+  const strongerSideLoss = myPositions.includes(stronger)
+    ? 0
+    : myPositions.includes(weaker)
+      ? -FOOTEDNESS_SIDE_PENALTY
+      : standardLossAt(player, stronger);
+
+  return target === stronger
+    ? strongerSideLoss
+    : strongerSideLoss + FOOTEDNESS_SIDE_PENALTY;
+}
+
+// Original position-fit calculation, used as the base for each side pair.
+function standardLossAt(player, spot) {
+
   const target = positionOf(spot); // for example, an RS spot is played as ST
 
   // His own positions: no loss. (Other positions follow the position chart,
   // so a LB at RB gets the chart's small loss.)
-  const myPositions = [player.pos, ...player.other];
+  // Normalize the player's primary and secondary positions too. A natural
+  // position must always preserve the player's full listed OVR, including
+  // positional variants such as LDM/RDM -> CDM and LCM/RCM -> CM.
+  const myPositions = [player.pos, ...(player.other || [])].map(positionOf);
   if (myPositions.includes(target)) return 0;
 
   // Goalkeeping is a completely different job.
   // A keeper playing outfield: flat loss (AI guess).
-  if (player.pos === "GK") return LOSS_GOALKEEPER;
+  if (positionOf(player.pos) === "GK") return LOSS_GOALKEEPER;
   // An outfield player in goal: start at 40, then his stats for goal
   // (60% defending + 40% physical) move it up or down (decided 2026-11-16).
   if (target === "GK") {
@@ -296,6 +344,7 @@ function lossAt(player, spot) {
   let smallCap = Infinity;
   for (const from of myPositions) {
     const row = CHART[from];
+    if (!row) continue;
     if (row.none.includes(target)) return 0;
     if (row.small.includes(target)) {
       smallCap = Math.min(smallCap, smallLoss(player, target));
@@ -500,7 +549,25 @@ const squadTable = document.getElementById("squad-table");
 const squadHint = document.getElementById("squad-hint");
 const playerCards = document.getElementById("player-cards");
 const viewButton = document.getElementById("view-button");
-let tableView = false; // false = player cards, true = the old table with all stats
+const tableUnitControls = document.getElementById("table-unit-controls");
+const heightUnitSelect = document.getElementById("height-unit");
+const weightUnitSelect = document.getElementById("weight-unit");
+const convertButton = document.getElementById("convert-button");
+let heightUnit = "CM";
+let weightUnit = "KG";
+let tableView = false; // false = player cards, true = the table with all stats
+
+heightUnitSelect.addEventListener("change", () => {
+  heightUnit = heightUnitSelect.value;
+  drawEverything();
+});
+
+weightUnitSelect.addEventListener("change", () => {
+  weightUnit = weightUnitSelect.value;
+  drawEverything();
+});
+
+convertButton.addEventListener("click", openConvertDialog);
 
 viewButton.addEventListener("click", () => {
   tableView = !tableView;
@@ -521,6 +588,7 @@ function drawCompare() {
   const showing = compareMode && comparePicks.length === 2;
   compareView.classList.toggle("hidden", !showing);
   squadTable.classList.toggle("hidden-table", showing || !tableView);
+  tableUnitControls.classList.toggle("hidden-table", showing || !tableView);
   playerCards.classList.toggle("hidden", showing || tableView);
   viewButton.textContent = tableView ? "Card view" : "Table view";
   viewButton.style.display = showing ? "none" : "";
@@ -604,12 +672,79 @@ function drawCompare() {
 // ---------------------------------------------------------------
 const POSITION_ORDER = Object.keys(CHART); // GK, LB, LWB, ... CF, ST
 
+const convertModal = document.getElementById("convert-modal");
+const convertPositionSelect = document.getElementById("convert-position");
+const convertPlayerName = document.getElementById("convert-player-name");
+const convertPreview = document.getElementById("convert-preview");
+const convertApplyButton = document.getElementById("convert-apply");
+
+function updateConvertPreview() {
+  if (selectedPlayer === null) return;
+  const player = SQUAD[selectedPlayer];
+  const target = convertPositionSelect.value;
+  if (!target) {
+    convertPreview.textContent = "Choose a position to preview the new rating.";
+    convertApplyButton.disabled = true;
+    return;
+  }
+  convertApplyButton.disabled = false;
+  const newRating = ratingAt(player, target);
+  convertPreview.textContent = target === player.pos
+    ? `No change: ${player.pos} keeps ${player.ovr} OVR.`
+    : `New ${target} rating: ${newRating} OVR (currently ${player.ovr} at ${player.pos}).`;
+}
+
+function openConvertDialog() {
+  if (selectedPlayer === null || compareMode) return;
+  const player = SQUAD[selectedPlayer];
+  convertPlayerName.textContent = `${player.name} · Current position: ${player.pos} · ${player.ovr} OVR`;
+  convertPositionSelect.innerHTML = `<option value="" disabled>Choose a position</option>` +
+    POSITION_ORDER.map((position) => `<option value="${position}">${position}</option>`).join("");
+  convertPositionSelect.value = "";
+  updateConvertPreview();
+  convertModal.classList.remove("hidden");
+  convertPositionSelect.focus();
+}
+
+convertPositionSelect.addEventListener("change", updateConvertPreview);
+
+document.getElementById("convert-cancel").addEventListener("click", () => {
+  convertModal.classList.add("hidden");
+});
+
+convertModal.addEventListener("click", (event) => {
+  if (event.target === convertModal) convertModal.classList.add("hidden");
+});
+
+document.getElementById("convert-apply").addEventListener("click", () => {
+  if (selectedPlayer === null) return;
+  const target = convertPositionSelect.value;
+  if (!POSITION_ORDER.includes(target)) return;
+  const player = SQUAD[selectedPlayer];
+  if (target !== player.pos) {
+    // Calculate the target-position OVR before changing the player's profile.
+    const convertedOverall = ratingAt(player, target);
+    const previousMainPosition = player.pos;
+    const existingOtherPositions = (player.other || []).map(positionOf);
+    player.pos = target;
+    // Keep his former and existing positions as secondary positions, avoiding duplicates.
+    player.other = [...new Set([previousMainPosition, ...existingOtherPositions])]
+      .filter((position) => position !== target);
+    player.ovr = convertedOverall;
+    player.pot = Math.max(player.pot, convertedOverall);
+  }
+  convertModal.classList.add("hidden");
+  drawEverything();
+});
+
 // The value a player is sorted by, for each column.
 function sortValue(player, column) {
   if (column === "name") return player.name;
   if (column === "pos") return POSITION_ORDER.indexOf(player.pos);
   if (column === "other") return player.other.join(", ");
   if (column === "foot") return player.foot;
+  if (column === "height") return player.heightCm;
+  if (column === "weight") return player.weightKg;
   if (LIST_STATS.includes(column)) return player.stats[column];
   return player[column]; // ovr, pot, age
 }
@@ -647,6 +782,10 @@ function sortedIds() {
 
 // Show an arrow on the sorted column.
 function drawSortArrows() {
+  const heightHeading = document.querySelector('th[data-sort="height"]');
+  const weightHeading = document.querySelector('th[data-sort="weight"]');
+  heightHeading.textContent = `Height (${heightUnit})`;
+  weightHeading.textContent = `Weight (${weightUnit})`;
   document.querySelectorAll("th[data-sort]").forEach((heading) => {
     const name = heading.textContent.replace(/ [▼▲]$/, "");
     const isSorted = heading.dataset.sort === sortColumn;
@@ -796,6 +935,10 @@ function drawEverything() {
   drawCompare();
   drawPitch();
   drawCounter();
+  convertButton.disabled = selectedPlayer === null || compareMode;
+  convertButton.title = selectedPlayer === null
+    ? "Select a player first"
+    : `Convert ${SQUAD[selectedPlayer].name} to another position`;
   for (const button of buttonRow.children) {
     button.classList.toggle("selected", button.textContent === currentFormation);
   }
@@ -886,6 +1029,8 @@ function drawSquadList() {
       player.ovr,
       player.pot,
       player.age,
+      heightUnit === "CM" ? `${player.heightCm}` : `${(player.heightCm / 2.54).toFixed(1)}`,
+      weightUnit === "KG" ? `${player.weightKg}` : `${Math.round(player.weightKg * 2.2046226218)}`,
       player.foot,
       `${NATIONS[player.nat].flag} ${player.nat}`,
       ...LIST_STATS.map((name) => player.stats[name]),
@@ -949,7 +1094,11 @@ function drawPitch() {
     }
 
     circle.addEventListener("click", () => clickCircle(slot));
-    spot.append(label, circle, nameTag);
+    // Show the position label only while the spot is empty. Once a player
+    // occupies the spot, remove the label entirely so it cannot appear above
+    // the avatar; redrawPitch recreates it automatically when the spot empties.
+    if (id === null) spot.append(label);
+    spot.append(circle, nameTag);
     pitch.appendChild(spot);
   });
 }
@@ -967,3 +1116,4 @@ function drawCounter() {
 
 // Start the screen.
 drawEverything();
+

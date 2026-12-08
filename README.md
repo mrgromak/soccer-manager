@@ -33,11 +33,11 @@ A soccer management game about deep, realistic tactics. Arin leads the project a
 
 **Waiting for Arin to test:**
 - [ ] Players on the pitch swap places instead of leaving a circle empty
+- [x] Arin's own changes, added to the game today: "Convert position" button (pick a player, then Convert position), height and weight columns in the table with unit switches (CM/IN, KG/LBS), left/right foot rule (the weaker side is 3 OVR lower for LB/RB and LW/RW), Kovacic is now a CDM
 - [ ] Avatars: no grey/white hair or bald heads, hair darker than skin, names match nationalities, happy or neutral faces only
 
 **Next steps (Arin picks the order):**
 - [ ] Player details side panel (new screen, part 2)
-- [ ] "Convert position" button: change a player's main position, which can change his overall. First decide the rule with a table of 5 to 8 example players.
 - [ ] Custom formation: pick any 10 outfield positions
 - [ ] A few made-up clubs and players
 - [ ] Simple match engine, version 1
@@ -50,7 +50,7 @@ _Newest first. What was built and tested in each session. If a session built not
 
 | Date | What we built |
 |---|---|
-| 2026-12-08 | (Mr. Gromak, setup) The game code moved to this public repo so Arin can read it. Added this page. |
+| 2026-12-08 | Arin's own changes (made with ChatGPT) added to the game and tested: Convert position button, height and weight in the table with unit switches, left/right foot rule, Kovacic as a CDM, position label hidden on occupied circles. Also: (Mr. Gromak, setup) The game code moved to this public repo so Arin can read it. Added this page. |
 | 2026-11-30 | Arin's colors (color-blind safe), navy pitch tilted like FC, squad as player cards below the pitch, picking 9 subs with Submit and bench swaps. Players on the pitch swap places. Avatar fixes (to test). |
 | 2026-11-16 | Out-of-position rule reworked after Arin's test, Clear Board, sorting by any column, compare two players. 15 positions, 34-player squad, flags, avatars. |
 | 2026-10-26 | Put players into positions; ratings change by position (the position chart). |

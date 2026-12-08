@@ -29,13 +29,15 @@
         <!-- Position circles get added here by main.js -->
       </div>
     </section>
+
     <!-- BOTTOM: the squad, as player cards (or the table). main.js fills them in. -->
     <section id="squad">
       <div id="squad-tools">
-        <p class="hint" id="squad-hint">Click a player, then click a circle on the pitch. </p>
+        <p class="hint" id="squad-hint">Click a player, then click a circle on the pitch.</p>
         <div class="tool-buttons">
           <button id="view-button">Table view</button>
           <button id="compare-button">Compare two players</button>
+          <button id="convert-button" disabled>Convert position</button>
         </div>
       </div>
 
@@ -44,6 +46,22 @@
 
       <!-- Player cards like FC's Substitutes box (Arin, 2026-11-30) -->
       <div id="player-cards"></div>
+
+      <div id="table-unit-controls" class="hidden-table">
+        <span class="measurement-note" title="FotMob squad pages list heights. Weight values are estimated from athletic positional builds.">Estimated measurements</span>
+        <label class="unit-control">Height
+          <select id="height-unit" aria-label="Height unit">
+            <option value="CM">CM</option>
+            <option value="IN">IN</option>
+          </select>
+        </label>
+        <label class="unit-control">Weight
+          <select id="weight-unit" aria-label="Weight unit">
+            <option value="KG">KG</option>
+            <option value="LBS">LBS</option>
+          </select>
+        </label>
+      </div>
 
       <table id="squad-table" class="hidden-table">
         <thead>
@@ -54,6 +72,8 @@
             <th data-sort="ovr">OVR</th>
             <th data-sort="pot">POT</th>
             <th data-sort="age">Age</th>
+            <th data-sort="height" title="Estimated height, using FotMob squad-listing heights as a reference">Height (CM)</th>
+            <th data-sort="weight" title="Estimated athletic weight; not listed in the FotMob squad pages checked">Weight (KG)</th>
             <th data-sort="foot">Foot</th>
             <th data-sort="nat" title="Nationality">Nat</th>
             <th class="stat" data-sort="pac" title="Pace">PAC</th>
@@ -68,7 +88,6 @@
         <tbody id="squad-rows"></tbody>
       </table>
     </section>
-
   </div>
 
   <!-- The "replace this player?" question. Hidden until needed. -->
@@ -77,6 +96,21 @@
       <p id="confirm-text"></p>
       <button id="confirm-yes"></button>
       <button id="confirm-no"></button>
+    </div>
+  </div>
+
+  <div id="convert-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="convert-title">
+    <div class="convert-box">
+      <h2 id="convert-title">Convert position</h2>
+      <p id="convert-player-name"></p>
+      <label for="convert-position">New main position
+        <select id="convert-position"></select>
+      </label>
+      <p id="convert-preview">Choose a position to preview the new rating.</p>
+      <div class="convert-actions">
+        <button id="convert-apply" disabled>Convert player</button>
+        <button id="convert-cancel">Cancel</button>
+      </div>
     </div>
   </div>
 
