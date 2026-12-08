@@ -17,6 +17,7 @@ A soccer management game about deep, realistic tactics. Arin leads the project a
 | `index.html` | The page's layout: what's on the screen (pitch, squad, buttons) |
 | `style.css` | How it looks: colors, sizes, the tilted pitch, player cards |
 | `main.js` | How it works: the squad, the rules, and what happens when you click |
+| `AI-CONTEXT.md` | Everything another AI (like ChatGPT) needs to know before changing the game. Give it the whole file first. |
 
 `main.js` is split into sections with headings in CAPITALS. To jump to one, open the file and search for its heading (Ctrl+F):
 
